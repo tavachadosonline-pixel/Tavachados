@@ -1,67 +1,212 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tavachados | Achados especiais para você!</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#faf7ff;color:#352544}
-header{text-align:center;padding:35px 15px;background:#eadcff}
-header h1{font-size:36px;color:#7545a5;margin:0}
-header p{margin:10px 0 0;color:#60477b}
-main{max-width:1000px;margin:auto;padding:25px 16px}
-h2{text-align:center;color:#7545a5}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;border-radius:16px;padding:15px;box-shadow:0 3px 14px #00000012}
-.photo{height:170px;background:#f0e6fb;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#7545a5;font-size:45px}
-.card h3{font-size:17px}
-.info{font-size:14px;color:#705d80;line-height:1.8}
-.code{font-weight:bold;color:#7545a5}
-a.button{display:block;text-align:center;background:#8051b2;color:white;text-decoration:none;padding:12px;border-radius:10px;margin-top:12px}
-footer{text-align:center;padding:25px;color:#806d91;font-size:13px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b5cf6">
+  <title>Tavachados | Achados especiais para você!</title>
+  <style>
+    :root {
+      --purple: #8053c7;
+      --purple-dark: #6036a6;
+      --lilac: #f3edff;
+      --lilac-2: #e8dcff;
+      --ink: #302642;
+      --muted: #766d82;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink);
+      background: linear-gradient(180deg, #f8f4ff 0, #fff 360px);
+    }
+    header { text-align: center; padding: 34px 18px 22px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px; color: var(--purple-dark);
+      font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; letter-spacing: -1.5px;
+    }
+    .brand-icon {
+      width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center;
+      background: var(--purple); color: white; font-size: 26px;
+      box-shadow: 0 7px 18px #8053c744;
+    }
+    .tagline { margin: 9px 0 0; color: var(--muted); font-size: 1rem; }
+    main { width: min(1120px, 92%); margin: 0 auto 55px; }
+    .tools { max-width: 760px; margin: 16px auto 26px; }
+    .search-wrap { position: relative; }
+    .search-wrap span {
+      position: absolute; left: 17px; top: 50%; transform: translateY(-50%);
+      font-size: 19px; color: var(--purple);
+    }
+    #searchInput {
+      width: 100%; border: 2px solid var(--lilac-2); border-radius: 16px;
+      padding: 16px 18px 16px 48px; font-size: 1rem; outline: none;
+      background: white; color: var(--ink); box-shadow: 0 5px 18px #6036a60c;
+    }
+    #searchInput:focus { border-color: var(--purple); box-shadow: 0 0 0 4px #8053c71c; }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 15px; }
+    .filter-btn {
+      border: 1px solid var(--lilac-2); background: white; color: var(--purple-dark);
+      padding: 9px 16px; border-radius: 999px; font-weight: 700; cursor: pointer;
+      transition: .18s ease;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--purple); color: white; border-color: var(--purple); }
+    .results-line { color: var(--muted); font-size: .92rem; margin: 0 0 16px 2px; }
+    .products {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px; align-items: stretch;
+    }
+    .product-card {
+      background: white; border: 1px solid #eee7f8; border-radius: 19px; overflow: hidden;
+      box-shadow: 0 8px 24px #38205c0d; display: flex; flex-direction: column;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 13px 30px #38205c18; }
+    .product-image {
+      min-height: 190px; display: grid; place-items: center; padding: 22px;
+      background: linear-gradient(145deg, #f7f2ff, #eee4ff);
+    }
+    .placeholder {
+      width: 112px; height: 112px; border-radius: 28px; display: grid; place-items: center;
+      background: #fff; color: var(--purple); font-size: 48px;
+      box-shadow: 0 8px 25px #6036a61a;
+    }
+    .product-info { padding: 17px; display: flex; flex-direction: column; flex: 1; }
+    .product-name { font-size: 1rem; line-height: 1.4; margin: 0 0 13px; }
+    .meta { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 17px; }
+    .code, .category {
+      display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 7px; padding: 6px 9px;
+    }
+    .code { background: #f0e8ff; color: #6338a8; }
+    .category { background: #f5f3f7; color: #62596d; }
+    .buy-btn {
+      margin-top: auto; display: block; text-align: center; text-decoration: none;
+      background: var(--purple); color: white; padding: 12px 14px; border-radius: 11px;
+      font-weight: 700; transition: background .18s;
+    }
+    .buy-btn:hover { background: var(--purple-dark); }
+    .empty { display: none; text-align: center; padding: 42px 16px; color: var(--muted); }
+    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 520px) {
+      header { padding-top: 27px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .product-image { min-height: 145px; }
+      .placeholder { width: 86px; height: 86px; font-size: 38px; }
+      .product-info { padding: 12px; }
+      .product-name { font-size: .9rem; }
+      .buy-btn { font-size: .85rem; padding: 10px 8px; }
+    }
+    @media (max-width: 350px) { .products { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-<header>
-<h1>Tavachados</h1>
-<p>Achados especiais para você!</p>
-</header>
-<main>
-<h2>Nossos achadinhos 🛍️</h2>
-<div class="products">
+  <header>
+    <div class="brand"><span class="brand-icon">🛍</span><span>Tavachados</span></div>
+    <p class="tagline">Achados especiais para você!</p>
+  </header>
 
-<div class="card">
-<div class="photo">📷</div>
-<h3>Jogo de Jarra + 4 Taças Diamond</h3>
-<div class="info"><span class="code">COZ001</span><br>Categoria: Cozinha</div>
-<a class="button" href="https://s.shopee.com.br/8Ks2b7JdqZ" target="_blank">Ver na Shopee</a>
-</div>
+  <main>
+    <section class="tools" aria-label="Pesquisar e filtrar produtos">
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Pesquise por produto, código ou categoria..." aria-label="Pesquisar produtos">
+      </div>
+      <nav class="filters" id="categoryFilters" aria-label="Filtrar por categoria">
+        <button class="filter-btn active" type="button" data-category="todos">Todos</button>
+        <button class="filter-btn" type="button" data-category="Cozinha">Cozinha</button>
+      </nav>
+    </section>
 
-<div class="card">
-<div class="photo">📷</div>
-<h3>Organizador de Temperos com Suporte para Papel-Toalha</h3>
-<div class="info"><span class="code">COZ002</span><br>Categoria: Cozinha</div>
-<a class="button" href="https://s.shopee.com.br/6AnY26PVwo" target="_blank">Ver na Shopee</a>
-</div>
+    <p class="results-line" id="resultsCount" aria-live="polite">5 produtos encontrados</p>
+    <section class="products" id="productGrid">
+      <article class="product-card" data-name="Jogo de Jarra 1100 ml Diamond + 4 Taças 340 ml Diamond Transparente" data-code="COZ001" data-category="Cozinha">
+        <div class="product-image" role="img" aria-label="Imagem ilustrativa do jogo de jarra e taças"><div class="placeholder">🥛</div></div>
+        <div class="product-info">
+          <h2 class="product-name">Jogo de Jarra 1100 ml Diamond + 4 Taças 340 ml Diamond Transparente</h2>
+          <div class="meta"><span class="code">COZ001</span><span class="category">Cozinha</span></div>
+          <a class="buy-btn" href="https://s.shopee.com.br/8Ks2b7JdqZ" target="_blank" rel="noopener noreferrer">Ver produto</a>
+        </div>
+      </article>
 
-<div class="card">
-<div class="photo">📷</div>
-<h3>Escorredor de Louças de Dois Andares</h3>
-<div class="info"><span class="code">COZ003</span><br>Categoria: Cozinha</div>
-<a class="button" href="https://s.shopee.com.br/2gDfs80j4I" target="_blank">Ver na Shopee</a>
-</div>
+      <article class="product-card" data-name="Organizador de Temperos com Suporte para Papel-Toalha" data-code="COZ002" data-category="Cozinha">
+        <div class="product-image" role="img" aria-label="Imagem ilustrativa do organizador de temperos"><div class="placeholder">🧂</div></div>
+        <div class="product-info">
+          <h2 class="product-name">Organizador de Temperos com Suporte para Papel-Toalha</h2>
+          <div class="meta"><span class="code">COZ002</span><span class="category">Cozinha</span></div>
+          <a class="buy-btn" href="https://s.shopee.com.br/6AnY26PVwo" target="_blank" rel="noopener noreferrer">Ver produto</a>
+        </div>
+      </article>
 
-<div class="card">
-<div class="photo">📷</div>
-<h3>Kit de 19 Peças de Utensílios para Cozinha</h3>
-<div class="info"><span class="code">COZ004</span><br>Categoria: Cozinha</div>
-<a class="button" href="https://s.shopee.com.br/AAJgohW7Jc" target="_blank">Ver na Shopee</a>
-</div>
+      <article class="product-card" data-name="Escorredor de Louças de Dois Andares com Porta-Talheres" data-code="COZ003" data-category="Cozinha">
+        <div class="product-image" role="img" aria-label="Imagem ilustrativa do escorredor de louças"><div class="placeholder">🍽️</div></div>
+        <div class="product-info">
+          <h2 class="product-name">Escorredor de Louças de Dois Andares com Porta-Talheres</h2>
+          <div class="meta"><span class="code">COZ003</span><span class="category">Cozinha</span></div>
+          <a class="buy-btn" href="https://s.shopee.com.br/2gDfs80j4I" target="_blank" rel="noopener noreferrer">Ver produto</a>
+        </div>
+      </article>
 
-</div>
-</main>
-<footer>© Tavachados — Achados especiais para você!</footer>
+      <article class="product-card" data-name="Kit de 19 Peças de Utensílios, Facas de Silicone e Plástico para Cozinha" data-code="COZ004" data-category="Cozinha">
+        <div class="product-image" role="img" aria-label="Imagem ilustrativa do kit de utensílios"><div class="placeholder">🍴</div></div>
+        <div class="product-info">
+          <h2 class="product-name">Kit de 19 Peças de Utensílios, Facas de Silicone e Plástico para Cozinha</h2>
+          <div class="meta"><span class="code">COZ004</span><span class="category">Cozinha</span></div>
+          <a class="buy-btn" href="https://s.shopee.com.br/AAJgohW7Jc" target="_blank" rel="noopener noreferrer">Ver produto</a>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="Saleiro e Paliteiro Pimenteiro de Cerâmica com Suporte 3 Peças Hauskraft" data-code="COZ005" data-category="Cozinha">
+        <div class="product-image" role="img" aria-label="Imagem ilustrativa do conjunto de cerâmica"><div class="placeholder">🏺</div></div>
+        <div class="product-info">
+          <h2 class="product-name">Saleiro e Paliteiro Pimenteiro de Cerâmica com Suporte 3 Peças – Hauskraft</h2>
+          <div class="meta"><span class="code">COZ005</span><span class="category">Cozinha</span></div>
+          <a class="buy-btn" href="https://s.shopee.com.br/6q3Ez7t6Fl" target="_blank" rel="noopener noreferrer">Ver produto</a>
+        </div>
+      </article>
+    </section>
+    <div class="empty" id="emptyState">Não encontramos produtos com essa pesquisa. Tente outro nome ou código. 💜</div>
+  </main>
+  <footer>© Tavachados · Achados especiais para você!</footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = [...document.querySelectorAll('.product-card')];
+    const filterButtons = [...document.querySelectorAll('.filter-btn')];
+    const resultsCount = document.getElementById('resultsCount');
+    const emptyState = document.getElementById('emptyState');
+    let activeCategory = 'todos';
+
+    function normalize(value) {
+      return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+
+    function updateProducts() {
+      const term = normalize(searchInput.value);
+      let visible = 0;
+      cards.forEach(card => {
+        const searchable = normalize([
+          card.dataset.name, card.dataset.code, card.dataset.category
+        ].join(' '));
+        const matchesText = searchable.includes(term);
+        const matchesCategory = activeCategory === 'todos' ||
+          normalize(card.dataset.category) === normalize(activeCategory);
+        const show = matchesText && matchesCategory;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      resultsCount.textContent = `${visible} ${visible === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+
+    searchInput.addEventListener('input', updateProducts);
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.category;
+        filterButtons.forEach(item => item.classList.toggle('active', item === button));
+        updateProducts();
+      });
+    });
+    updateProducts();
+  </script>
 </body>
 </html>
