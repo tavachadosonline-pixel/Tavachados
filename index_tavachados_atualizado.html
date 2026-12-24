@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9b72c8">
+  <title>Tavachados | Achados especiais para você!</title>
+  <style>
+    :root {
+      --roxo: #8f63bd;
+      --roxo-escuro: #68428f;
+      --lilas: #f2eafa;
+      --lilas-claro: #faf7fd;
+      --texto: #33283d;
+      --cinza: #746b7c;
+      --borda: #eadff2;
+      --branco: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      background: var(--lilas-claro);
+    }
+    header {
+      text-align: center;
+      padding: 34px 16px 26px;
+      background: linear-gradient(135deg, #eee2f8, #faf7fd);
+      border-bottom: 1px solid var(--borda);
+    }
+    .marca {
+      margin: 0;
+      color: var(--roxo-escuro);
+      font-size: clamp(2rem, 7vw, 3rem);
+      letter-spacing: .5px;
+    }
+    header p { margin: 9px 0 0; color: var(--cinza); }
+    main { width: min(1120px, 92%); margin: 26px auto 48px; }
+    .controles { display: grid; gap: 12px; margin-bottom: 22px; }
+    .busca {
+      width: 100%; padding: 14px 16px; border: 1px solid var(--borda);
+      border-radius: 14px; background: var(--branco); color: var(--texto);
+      font-size: 1rem; outline-color: var(--roxo);
+    }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filtro {
+      border: 1px solid var(--borda); background: var(--branco); color: var(--roxo-escuro);
+      border-radius: 999px; padding: 9px 15px; cursor: pointer; font-weight: 600;
+    }
+    .filtro.ativo, .filtro:hover { background: var(--roxo); color: white; border-color: var(--roxo); }
+    .contador { color: var(--cinza); font-size: .9rem; margin: 0 0 14px; }
+    .produtos {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 18px;
+    }
+    .produto {
+      background: var(--branco); border: 1px solid var(--borda); border-radius: 17px;
+      overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+      box-shadow: 0 5px 18px rgba(78, 48, 100, .06);
+    }
+    .foto {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block;
+      background: #f7f3fa; color: var(--cinza);
+    }
+    .sem-foto {
+      aspect-ratio: 1 / 1; display: grid; place-items: center; text-align: center;
+      padding: 20px; background: #f7f3fa; color: #9a8aa8; font-size: .95rem;
+    }
+    .info { padding: 15px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .codigo { color: var(--roxo); font-size: .8rem; font-weight: 700; letter-spacing: .5px; }
+    .nome { margin: 0; font-size: 1rem; line-height: 1.4; }
+    .categoria { color: var(--cinza); font-size: .85rem; }
+    .comprar {
+      margin-top: auto; display: block; text-align: center; text-decoration: none;
+      background: var(--roxo); color: white; padding: 11px 12px; border-radius: 10px;
+      font-weight: 700;
+    }
+    .comprar:hover { background: var(--roxo-escuro); }
+    .vazio { display: none; padding: 28px; text-align: center; color: var(--cinza); }
+    footer { text-align: center; padding: 24px 16px; color: var(--cinza); font-size: .9rem; }
+    @media (max-width: 480px) {
+      main { width: 94%; margin-top: 18px; }
+      .produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .info { padding: 11px; gap: 7px; }
+      .nome { font-size: .9rem; }
+      .comprar { font-size: .85rem; padding: 10px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="marca">💜 Tavachados</h1>
+    <p>Achados especiais para você!</p>
+  </header>
+
+  <main>
+    <section class="controles" aria-label="Pesquisar e filtrar produtos">
+      <input id="busca" class="busca" type="search" placeholder="🔎 Pesquise por produto ou código..." aria-label="Pesquisar produtos">
+      <div class="filtros" id="filtros">
+        <button class="filtro ativo" data-categoria="Todos" type="button">Todos</button>
+        <button class="filtro" data-categoria="Cozinha" type="button">Cozinha</button>
+        <button class="filtro" data-categoria="Beleza" type="button">Beleza</button>
+        <button class="filtro" data-categoria="Moda" type="button">Moda</button>
+      </div>
+    </section>
+
+    <p class="contador" id="contador" aria-live="polite"></p>
+    <section class="produtos" id="produtos">
+
+      <!-- COZINHA: mantenha os nomes dos arquivos das fotos ou troque-os pelos nomes que você enviar ao GitHub. -->
+      <article class="produto" data-categoria="Cozinha">
+        <img class="foto" src="coz001.jpg" alt="Jogo de jarra e taças Diamond" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: coz001.jpg</div>
+        <div class="info"><span class="codigo">COZ001</span><h2 class="nome">Jogo de Jarra 1100 ml Diamond + 4 Taças 340 ml Diamond Transparente</h2><span class="categoria">Cozinha</span><a class="comprar" href="https://s.shopee.com.br/8Ks2b7JdqZ" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Cozinha">
+        <img class="foto" src="coz002.jpg" alt="Organizador de temperos com suporte para papel-toalha" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: coz002.jpg</div>
+        <div class="info"><span class="codigo">COZ002</span><h2 class="nome">Organizador de Temperos com Suporte para Papel-Toalha</h2><span class="categoria">Cozinha</span><a class="comprar" href="https://s.shopee.com.br/6AnY26PVwo" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Cozinha">
+        <img class="foto" src="coz003.jpg" alt="Escorredor de louças de dois andares" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: coz003.jpg</div>
+        <div class="info"><span class="codigo">COZ003</span><h2 class="nome">Escorredor de Louças de Dois Andares com Porta-Talheres</h2><span class="categoria">Cozinha</span><a class="comprar" href="https://s.shopee.com.br/2gDfs80j4I" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Cozinha">
+        <img class="foto" src="coz004.jpg" alt="Kit de 19 peças de utensílios para cozinha" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: coz004.jpg</div>
+        <div class="info"><span class="codigo">COZ004</span><h2 class="nome">Kit de 19 Peças de Utensílios, Facas de Silicone e Plástico para Cozinha</h2><span class="categoria">Cozinha</span><a class="comprar" href="https://s.shopee.com.br/AAJgohW7Jc" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Cozinha">
+        <img class="foto" src="coz005.jpg" alt="Saleiro e paliteiro de cerâmica Hauskraft" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: coz005.jpg</div>
+        <div class="info"><span class="codigo">COZ005</span><h2 class="nome">Saleiro e Paliteiro Pimenteiro de Cerâmica com Suporte 3 Peças – Hauskraft</h2><span class="categoria">Cozinha</span><a class="comprar" href="https://s.shopee.com.br/6q3Ez7t6Fl" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <!-- BELEZA / SKINCARE: fotos a serem adicionadas pela proprietária. -->
+      <article class="produto" data-categoria="Beleza">
+        <img class="foto" src="bel001.jpg" alt="Principia Gel de Limpeza GL-01" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: bel001.jpg</div>
+        <div class="info"><span class="codigo">BEL001</span><h2 class="nome">Principia – Gel de Limpeza GL-01</h2><span class="categoria">Beleza</span><a class="comprar" href="https://s.shopee.com.br/AKdA5UCQ76" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Beleza">
+        <img class="foto" src="bel002.jpg" alt="Kit de acessórios para skincare rosa" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: bel002.jpg</div>
+        <div class="info"><span class="codigo">BEL002</span><h2 class="nome">Kit de Acessórios para Skincare Rosa</h2><span class="categoria">Beleza</span><a class="comprar" href="https://s.shopee.com.br/6VQRWy0U5O" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Beleza">
+        <img class="foto" src="bel003.jpg" alt="Kit Kokeshi Olhos de Gueixa e Pele de Porcelana" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: bel003.jpg</div>
+        <div class="info"><span class="codigo">BEL003</span><h2 class="nome">Kit Kokeshi – Olhos de Gueixa + Pele de Porcelana</h2><span class="categoria">Beleza</span><a class="comprar" href="https://s.shopee.com.br/4fynLmpYRf" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Beleza">
+        <img class="foto" src="bel004.jpg" alt="Máscara facial Ouro 24K" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: bel004.jpg</div>
+        <div class="info"><span class="codigo">BEL004</span><h2 class="nome">Máscara Facial Ouro 24K 180 g – Colágeno e Vitamina C</h2><span class="categoria">Beleza</span><a class="comprar" href="https://s.shopee.com.br/6VQRXPkQl3" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Beleza">
+        <img class="foto" src="bel005.jpg" alt="Séruns Principia" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: bel005.jpg</div>
+        <div class="info"><span class="codigo">BEL005</span><h2 class="nome">Principia – Séruns de Vitamina C, Retinol e Ácido Hialurônico</h2><span class="categoria">Beleza</span><a class="comprar" href="https://s.shopee.com.br/8AYfX3GkAD" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <!-- MODA: fotos a serem adicionadas pela proprietária. -->
+      <article class="produto" data-categoria="Moda">
+        <img class="foto" src="mod001.jpg" alt="Macaquinho feminino curto com amarração nas costas" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: mod001.jpg</div>
+        <div class="info"><span class="codigo">MOD001</span><h2 class="nome">Macaquinho Feminino Curto Elegante com Amarração nas Costas</h2><span class="categoria">Moda</span><a class="comprar" href="https://s.shopee.com.br/50bdnsFLdz" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Moda">
+        <img class="foto" src="mod002.jpg" alt="Calça wide leg cargo jeans feminina" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: mod002.jpg</div>
+        <div class="info"><span class="codigo">MOD002</span><h2 class="nome">Calça Wide Leg Cargo Jeans Feminina Cintura Alta Pantalona</h2><span class="categoria">Moda</span><a class="comprar" href="https://s.shopee.com.br/9pgtaLNlnq" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Moda">
+        <img class="foto" src="mod003.jpg" alt="Camisa social feminina listrada" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: mod003.jpg</div>
+        <div class="info"><span class="codigo">MOD003</span><h2 class="nome">Camisa Social Feminina Listrada Manga Longa</h2><span class="categoria">Moda</span><a class="comprar" href="https://s.shopee.com.br/6fjror9KYy" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Moda">
+        <img class="foto" src="mod004.jpg" alt="Kit de três blusas femininas caneladas" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: mod004.jpg</div>
+        <div class="info"><span class="codigo">MOD004</span><h2 class="nome">Kit 3 Blusas Femininas Caneladas Decote Quadrado</h2><span class="categoria">Moda</span><a class="comprar" href="https://s.shopee.com.br/5frKdBDUvl" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+      <article class="produto" data-categoria="Moda">
+        <img class="foto" src="mod005.jpg" alt="Kit de quatro camisetas femininas caneladas" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="sem-foto" style="display:none">Adicione a foto: mod005.jpg</div>
+        <div class="info"><span class="codigo">MOD005</span><h2 class="nome">Kit 4 Blusas Caneladas Femininas – Cores Variadas</h2><span class="categoria">Moda</span><a class="comprar" href="https://s.shopee.com.br/9pgtb3aNj1" target="_blank" rel="noopener noreferrer">Ver produto 🛍️</a></div>
+      </article>
+
+    </section>
+    <p class="vazio" id="vazio">Nenhum produto encontrado. Tente outro nome ou código. 💜</p>
+  </main>
+
+  <footer>💜 Tavachados — Achados especiais para você!</footer>
+
+  <script>
+    const busca = document.getElementById('busca');
+    const cards = [...document.querySelectorAll('.produto')];
+    const botoes = [...document.querySelectorAll('.filtro')];
+    const contador = document.getElementById('contador');
+    const vazio = document.getElementById('vazio');
+    let categoriaAtual = 'Todos';
+
+    function normalizar(texto) {
+      return texto.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    function atualizar() {
+      const termo = normalizar(busca.value.trim());
+      let visiveis = 0;
+      cards.forEach(card => {
+        const correspondeCategoria = categoriaAtual === 'Todos' || card.dataset.categoria === categoriaAtual;
+        const correspondeBusca = normalizar(card.innerText).includes(termo);
+        const mostrar = correspondeCategoria && correspondeBusca;
+        card.style.display = mostrar ? 'flex' : 'none';
+        if (mostrar) visiveis++;
+      });
+      contador.textContent = `${visiveis} produto${visiveis === 1 ? '' : 's'} encontrado${visiveis === 1 ? '' : 's'}`;
+      vazio.style.display = visiveis ? 'none' : 'block';
+    }
+    busca.addEventListener('input', atualizar);
+    botoes.forEach(botao => botao.addEventListener('click', () => {
+      categoriaAtual = botao.dataset.categoria;
+      botoes.forEach(b => b.classList.toggle('ativo', b === botao));
+      atualizar();
+    }));
+    atualizar();
+  </script>
+</body>
+</html>
